@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Bridge | Internal Operations Command</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1e3a8a; --blue: #2563eb; --teal: #0d9488; --slate: #f8fafc; --text: #0f172a;
+            --text-light: #6b7280; --white: #ffffff; --error-red: #dc2626;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; background: #fff; overflow-x: hidden; scroll-behavior: smooth; }
+        nav { background: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--navy); text-decoration: none; }
+        .logo span { color: var(--teal); }
+        .nav-links a { margin-left: 20px; text-decoration: none; font-weight: 600; color: var(--text); font-size: 0.9rem; }
+        .hero { padding: 180px 5% 120px; background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.85)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000'); background-size: cover; background-position: center; background-attachment: fixed; color: white; text-align: center; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
+        .internal-info { padding: 100px 5%; background: var(--slate); text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; max-width: 1100px; margin: 0 auto; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-top: 4px solid var(--teal); }
+        .card h3 { color: var(--navy); margin-bottom: 15px; font-size: 1.4rem; }
+        .compliance-section { padding: 80px 5%; background: white; }
+        .compliance-content { max-width: 900px; margin: 0 auto; }
+        .compliance-content h2 { color: var(--navy); text-align: center; margin-bottom: 40px; font-size: 2.2rem; }
+        .comp-item { margin-bottom: 30px; }
+        .comp-item h3 { color: var(--teal); margin-bottom: 10px; font-size: 1.2rem; }
+        .app-section { padding: 100px 5%; background: var(--slate); }
+        .portal-card { background: white; padding: 3rem; border-radius: 15px; border: 1px solid #e2e8f0; box-shadow: 0 20px 25px rgba(0,0,0,0.1); max-width: 1000px; margin: 0 auto; }
+        fieldset { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        legend { font-weight: 700; padding: 0 0.5rem; color: var(--teal); text-transform: uppercase; font-size: 0.9rem; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .full-width { grid-column: span 2; }
+        label { font-weight: 600; font-size: 0.9rem; color: var(--navy); margin-bottom: 0.5rem; display: block; }
+        input, select, textarea { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; font-family: inherit; font-size: 1rem; }
+        .checkbox-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .checkbox-group label { font-weight: 400; font-size: 0.85rem; display: flex; align-items: center; gap: 5px; background: #f1f5f9; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+        .radio-group { display: flex; gap: 1.5rem; padding-top: 0.5rem; }
+        .radio-group label { font-weight: 400; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .btn-submit { background: var(--navy); color: white; padding: 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; font-size: 1.1rem; transition: 0.3s; }
+        #success-overlay { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(248, 250, 252, 0.99); z-index: 2000; align-items: center; justify-content: center; padding: 20px;
+        }
+        .success-box { 
+            background: white; padding: 50px; border-radius: 12px; text-align: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 6px solid var(--teal); max-width: 650px; width: 100%;
+        }
+        .highlight-box { 
+            background: #f1f5f9; padding: 30px; border-radius: 10px; border-left: 5px solid var(--navy); 
+            text-align: left; margin: 25px 0; 
+        }
+        footer { background: var(--navy); color: white; padding: 40px 5%; text-align: center; }
+    </style>
+</head>
+<body>
+
+<nav><a href="#" class="logo">TALENT<span>BRIDGE</span></a></nav>
+
+<section class="hero">
+    <h1>Internal Operations Command</h1>
+    <p>We build the infrastructure that scales modern business. Join our direct-employment ecosystem.</p>
+</section>
+
+<section class="internal-info">
+    <div class="grid">
+        <div class="card"><h3>Direct Payroll</h3><p>Full benefits and consistent bi-weekly W-2 payroll managed by our internal team.</p></div>
+        <div class="card"><h3>Internal Growth</h3><p>We promote from within. Every role has a mapped path to leadership.</p></div>
+        <div class="card"><h3>Proprietary Systems</h3><p>Work on internal workflows and enterprise partner projects like Vankine Insurance.</p></div>
+    </div>
+</section>
+
+<section class="compliance-section" id="about">
+    <div class="compliance-content">
+        <h2>Our Commitment to Transparency</h2>
+        <div class="comp-item"><h3>Direct W-2 Employment</h3><p>You are employed directly by TalentBridge Solutions as a W-2 employee with full benefits.</p></div>
+        <div class="comp-item"><h3>Equipment Provided at No Cost</h3><p>All necessary equipment (Apple/Dell workstations) is provided by TalentBridge and shipped via FedEx.</p></div>
+        <div class="comp-item"><h3>Secure Payroll Process</h3><p>Payroll is processed bi-weekly via Direct Deposit through secure HR platforms (Gusto, Deel).</p></div>
+        <div class="comp-item"><h3>ID.me Verification</h3><p>Identity verification is required for IRS tax compliance. This is a standard requirement for remote employees.</p></div>
+    </div>
+</section>
+
+<section class="app-section" id="apply">
+    <div class="portal-card">
+        <h2>Corporate Application Portal</h2>
+        <p class="subtitle" style="margin-bottom: 2rem;">Complete your profile for direct-hire consideration. All data is encrypted and secure.</p>
+        
+        <form id="talent-application-form">
+            <fieldset>
+                <legend>Personal Information</legend>
+                <div class="form-grid">
+                    <div class="form-group"><label>Full Name *</label><input type="text" name="full_name" required></div>
+                    <div class="form-group"><label>Email Address *</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" required></div>
+                    <div class="form-group"><label>Source *</label>
+                        <select name="source_of_vacancy" required>
+                            <option value="">Select...</option><option value="LinkedIn">LinkedIn</option><option value="Indeed">Indeed</option><option value="Facebook">Facebook</option><option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Role & Availability</legend>
+                <div class="form-grid">
+                    <div class="form-group full-width"><label>Target Department / Role *</label>
+                        <select name="role_interest" required>
+                            <option value="">Select a role...</option>
+                            <option value="Data Processing">Data Processing Wing</option><option value="Managed Services">Managed Services</option><option value="Customer Experience">Internal Customer Experience</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Time Zone *</label>
+                        <select name="time_zone" required><option value="">Select...</option><option value="EST">EST</option><option value="CST">CST</option><option value="PST">PST</option></select>
+                    </div>
+                    <div class="form-group"><label>U.S. Authorized? *</label>
+                        <div class="radio-group"><label><input type="radio" name="work_authorization" value="Yes" required> Yes</label><label><input type="radio" name="work_authorization" value="No"> No</label></div>
+                    </div>
+                    <div class="form-group"><label>Employment Type *</label>
+                        <div class="radio-group"><label><input type="radio" name="employment_type" value="Full-time" required> Full-time</label><label><input type="radio" name="employment_type" value="Part-time"> Part-time</label></div>
+                    </div>
+                    <div class="form-group"><label>Availability Description *</label><input type="text" name="availability" placeholder="e.g. Mon-Fri 9-5 EST" required></div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Professional Background</legend>
+                <div class="form-grid">
+                    <div class="form-group full-width"><label>Work Experience Summary *</label><textarea name="work_experience" required></textarea></div>
+                    <div class="form-group"><label>Education Level *</label>
+                        <select name="education_level" required><option value="">Select...</option><option value="High School">High School</option><option value="Degree">Bachelor's Degree</option></select>
+                    </div>
+                    <div class="form-group"><label>Equipment Status *</label>
+                        <select name="equipment_status" required>
+                            <option value="">Select...</option>
+                            <option value="Yes, both">Yes, both workspace and equipment</option>
+                            <option value="No">No, neither</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Typing Speed (WPM) *</label><input type="number" name="typing_speed" required></div>
+                    <div class="form-group"><label>CS Experience (Years) *</label><input type="number" name="cs_experience" required></div>
+                    <div class="form-group full-width"><label>Internet Speed (Mbps) *</label><input type="number" name="internet_speed" required></div>
+                    <div class="form-group full-width">
+                        <label>Core Skills *</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="skills_checklist" value="Data Entry"> Data Entry</label>
+                            <label><input type="checkbox" name="skills_checklist" value="CRM"> CRM Software</label>
+                            <label><input type="checkbox" name="skills_checklist" value="MS Office"> MS Office</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Compliance & Verification</legend>
+                <div class="form-grid">
+                    <div class="form-group"><label>ID.me Verification Willingness *</label>
+                        <select name="idme_willingness" required><option value="Yes">Yes, I'm willing</option><option value="No">No</option></select>
+                    </div>
+                    <div class="form-group"><label>Upload Resume/CV (Optional)</label><input type="file" id="resume_file"></div>
+                    <div class="form-group full-width"><label><input type="checkbox" required style="width:auto"> I confirm all info is accurate for W-2 employment consideration. *</label></div>
+                </div>
+            </fieldset>
+            <button type="submit" class="btn-submit" id="submitBtn">Submit Internal Application</button>
+        </form>
+    </div>
+</section>
+
+<div id="success-overlay">
+    <div class="success-box">
+        <h1>✅ Transmission Complete</h1>
+        <p>Your profile has been received by our <strong>Internal Operations Command</strong>. Your profile is currently being cross-referenced with ID.me.</p>
+        <div class="highlight-box">
+            <p style="margin-bottom: 10px; font-weight: 800; color: var(--teal); font-size: 1.3rem;">✅ Application Received</p>
+            <p style="margin-bottom: 0;"><strong>Check your email for the Secure Provisioning Link</strong> to complete your verification and hardware release.</p>
+        </div>
+        <p>Direct-hire applications are screened within 48 business hours.</p>
+        <button onclick="window.location.reload()" class="btn-submit" style="margin-top:25px; max-width:250px;">Return Home</button>
+    </div>
+</div>
+
+<footer><p>&copy; 2026 Talent Bridge Solutions.</p></footer>
+
+<script>
+    document.getElementById('talent-application-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const overlay = document.getElementById('success-overlay');
+        btn.disabled = true; btn.innerText = 'Transmitting...';
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+        
+        const skills = [];
+        this.querySelectorAll('input[name="skills_checklist"]:checked').forEach(cb => skills.push(cb.value));
+        data.skills_checklist = skills.join(', ');
+        data.candidate_id = 'TB-' + Date.now();
+
+        const fileInput = document.getElementById('resume_file');
+        if(fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = async function() {
+                data.resume_base64 = reader.result.split(',')[1];
+                data.resume_name = file.name;
+                await postData(data, overlay);
+            };
+        } else { await postData(data, overlay); }
+    });
+
+    async function postData(data, overlay) {
+        try {
+            const response = await fetch('https://hook.eu2.make.com/u2ecb8owexgt4jczsibwc5qlsqamr6j6', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            if(response.ok) { 
+                overlay.style.display = 'flex'; 
+                window.scrollTo(0,0);
+            } else { throw new Error(); }
+        } catch(err) { alert('Error. Check connection.'); btn.disabled = false; }
+    }
+</script>
+</body>
+</html>
